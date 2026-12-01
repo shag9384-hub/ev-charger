@@ -2,7 +2,7 @@
 set -u
 cd /workspace/ev-charger
 export PATH=/workspace/.libs/node22/bin:$PATH
-export NEXT_DIST_DIR=.next-full
+export NEXT_DIST_DIR=${NEXT_DIST_DIR:-.next}
 npx next start -p 3102 > /tmp/evserver3.log 2>&1 &
 SRV=$!
 sleep 12
