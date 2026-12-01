@@ -22,16 +22,23 @@ export const LIVE_NOTE =
 
 export function connectorLabel(list: string[]): string {
   if (!list.length) return "정보 없음";
-  const map: Record<string, string> = {
+  const tokenMap: Record<string, string> = {
     DC콤보: "DC콤보(CCS1)",
-    "DC차데모+AC3상+DC콤보": "DC콤보·차데모·AC3상",
-    "DC차데모+DC콤보": "DC콤보·차데모",
-    AC완속: "AC완속(5핀)",
+    차데모: "차데모(CHAdeMO)",
     AC3상: "AC3상",
-    DC차데모: "DC차데모",
-    "DC차데모+AC3상": "차데모·AC3상",
+    AC완속: "AC완속(5핀)",
   };
-  return list.map((c) => map[c] ?? c).join(" · ");
+  const order = ["DC콤보", "차데모", "AC3상", "AC완속"];
+  const found = new Set<string>();
+  for (const raw of list) {
+    for (const token of raw.split("+")) {
+      const key = token.trim();
+      if (key === "DC차데모") found.add("차데모");
+      else if (tokenMap[key]) found.add(key);
+    }
+  }
+  if (!found.size) return list.join(" · ");
+  return order.filter((k) => found.has(k)).map((k) => tokenMap[k]).join(" · ");
 }
 
 export function powerLabel(s: Station): string {

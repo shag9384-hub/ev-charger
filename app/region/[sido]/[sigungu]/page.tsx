@@ -38,7 +38,9 @@ function Rows({ items }: { items: StationSlim[] }) {
 }
 
 export function generateStaticParams() {
-  return regions.flatMap((r) => r.sigungu.map((sg) => ({ sido: r.slug, sigungu: sg.slug })));
+  const limit = Number(process.env.SSG_LIMIT || 0);
+  const all = regions.flatMap((r) => r.sigungu.map((sg) => ({ sido: r.slug, sigungu: sg.slug })));
+  return limit > 0 ? all.slice(0, Math.max(20, Math.ceil(limit / 10))) : all;
 }
 
 type Props = { params: Promise<{ sido: string; sigungu: string }> };

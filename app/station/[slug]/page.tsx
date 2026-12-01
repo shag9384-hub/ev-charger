@@ -13,7 +13,10 @@ import StationCard from "@/components/StationCard";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return detailStations.map((s) => ({ slug: s.slug }));
+  // 로컬 검수에서 페이지 수를 줄여 빌드할 때 SSG_LIMIT 을 쓴다. 배포 빌드에서는 설정하지 않는다.
+  const limit = Number(process.env.SSG_LIMIT || 0);
+  const list = limit > 0 ? detailStations.slice(0, limit) : detailStations;
+  return list.map((s) => ({ slug: s.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,9 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getStation(slug);
   if (!s) return {};
   const title = `${s.name} 전기차 충전소 — ${s.sido} ${s.sigungu} ${speedLabel(s)}`;
-  const description = `${s.address}에 있는 ${s.operator} 전기차 충전소. ${speedLabel(s)}, 출력 ${powerLabel(
-    s
-  )}, 커넥터 ${connectorLabel(s.connectors)}.${s.hours ? ` 이용 가능 시간 ${s.hours}.` : ""} 네이버지도·카카오맵 길찾기와 주변 충전소 안내.`;
+  const powerPart = s.powerMax ? `최대 ${s.powerMax}kW, ` : "";
+  const description = `${s.address}에 있는 ${s.operator} 전기차 충전소. ${speedLabel(s)}, ${powerPart}커넥터 ${connectorLabel(
+    s.connectors
+  )}.${s.hours ? ` 이용 가능 시간 ${s.hours}.` : ""} 네이버지도·카카오맵 길찾기와 주변 충전소 안내.`;
   return {
     title,
     description,
@@ -157,7 +161,8 @@ export default async function StationPage({ params }: Props) {
           {s.fast > 0
             ? `급속 충전기 ${s.fast}기${s.slow > 0 ? `와 완속 ${s.slow}기` : ""}가 있어 이동 중 짧게 충전하기에 적합합니다.`
             : `완속 충전기 ${s.slow}기가 있어 주차 중 충전하기에 적합합니다.`}{" "}
-          커넥터는 {connectorLabel(s.connectors)}이며, 최대 출력은 {powerLabel(s)}입니다.
+          커넥터는 {connectorLabel(s.connectors)}입니다.
+          {s.powerMax ? ` 최대 출력은 ${s.powerMax}kW입니다.` : " 최대 출력은 자료에 표기되어 있지 않습니다."}
         </p>
         <p>
           {s.sigungu}에는 공용 충전소가 {n(sameArea)}곳 있습니다. 이 충전소가 점검 중이거나 대기 차량이 많다면 아래 주변

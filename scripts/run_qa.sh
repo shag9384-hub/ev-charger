@@ -2,7 +2,7 @@
 set -u
 cd /workspace/ev-charger
 export PATH=/workspace/.libs/node22/bin:$PATH
-export NEXT_DIST_DIR=.next-d
+export NEXT_DIST_DIR=.next-full
 export LD_LIBRARY_PATH=/workspace/.libs/chromelibs/usr/lib/x86_64-linux-gnu:/workspace/.libs/chromelibs/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}
 npx next start -p 3100 > /tmp/evserver.log 2>&1 &
 SRV=$!
