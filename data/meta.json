@@ -1,0 +1,23 @@
+{
+ "sourcePrimary": "한국환경공단 「전기차 충전소 위치 및 운영정보」(전국전기차충전소표준데이터)",
+ "sourcePrimaryUrl": "https://www.data.go.kr/data/15119741/fileData.do",
+ "sourcePrimaryDate": "2022-10-27",
+ "sourceSecondary": "한국전력공사 「충전소의 위치 및 현황 정보」",
+ "sourceSecondaryUrl": "https://www.data.go.kr/data/15039545/fileData.do",
+ "sourceSecondaryDate": "2025-12-31",
+ "collectedAt": "2026-12-01",
+ "rawChargers": 190498,
+ "restrictedChargers": 92017,
+ "stations": 33954,
+ "chargers": 98481,
+ "fast": 17503,
+ "slow": 80978,
+ "ultra": 6005,
+ "detail": 1700,
+ "withCoords": 2055,
+ "withHours": 2055,
+ "enrichedKepco": 2055,
+ "sidoCount": 16,
+ "sigunguCount": 229,
+ "operatorCount": 60
+}
