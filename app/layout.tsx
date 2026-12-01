@@ -4,12 +4,22 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site";
 
-const GOOGLE_SITE_VERIFICATIONS = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-  ? [process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION]
-  : [];
-const NAVER_SITE_VERIFICATIONS = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION
-  ? [process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION]
-  : [];
+// 구글 서치콘솔·네이버 서치어드바이저 소유확인 — 환경변수 없이도 항상 출력되도록 기본값을 함께 둔다
+const GOOGLE_SITE_VERIFICATIONS = Array.from(
+  new Set(
+    ["L9H3yyiSvBU74Wcs2WPfZPKk6NVMZ0nSxYdr_k-RsHE", process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION].filter(
+      (value): value is string => Boolean(value && value.trim())
+    )
+  )
+);
+
+const NAVER_SITE_VERIFICATIONS = Array.from(
+  new Set(
+    ["fcfda7a58f51cd04f2a677a46394044dd9bf75e9", process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION].filter(
+      (value): value is string => Boolean(value && value.trim())
+    )
+  )
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
