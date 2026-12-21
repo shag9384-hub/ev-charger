@@ -10,3 +10,4 @@ qa/
 logs/
 scripts/qa/
 *.tsbuildinfo
+out/
